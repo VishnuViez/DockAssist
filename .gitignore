@@ -1,0 +1,24 @@
+.DS_Store
+
+# Gradle / Kotlin (app/.gitignore covers the rest of app/)
+.gradle/
+.kotlin/
+local.properties
+
+# Xcode: projects are generated from project.yml by XcodeGen
+*.xcodeproj/
+xcuserdata/
+mac/build/
+app/iosApp/build/
+
+# Swift Package Manager
+mac/DockAssistCore/.build/
+mac/DockAssistCore/.swiftpm/
+
+# Editors
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/

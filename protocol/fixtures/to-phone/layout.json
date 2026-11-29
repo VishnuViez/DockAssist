@@ -1,0 +1,1 @@
+{"t":"layout","layout":{"version":1,"pages":[{"id":"deck","name":"Deck","land":[{"id":"d1","type":"shortcuts","x":0,"y":0,"w":12,"h":6,"opts":{"columns":"4"}}],"port":[{"id":"d1","type":"shortcuts","x":0,"y":0,"w":6,"h":12,"opts":{"columns":"3"}}]}]}}

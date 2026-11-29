@@ -1,0 +1,59 @@
+name: DockAssistMac
+options:
+  bundleIdPrefix: com.vishnu.dockassist
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: C7MX346UFN
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  DockAssistCore:
+    path: DockAssistCore
+targets:
+  DockAssist:
+    type: application
+    platform: macOS
+    sources:
+      - path: DockAssist
+      - path: Vendor/mediaremote-adapter/bin/mediaremote-adapter.pl
+        buildPhase: resources
+    dependencies:
+      - package: DockAssistCore
+        product: DockAssistCore
+    info:
+      path: DockAssist/Info.plist
+      properties:
+        CFBundleDisplayName: DockAssist
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSAppleEventsUsageDescription: DockAssist opens terminal windows and reads Music or Spotify when a phone key or the Now Playing widget asks for it.
+        NSLocalNetworkUsageDescription: DockAssist lets your paired phones connect to this Mac over your local network.
+        NSCalendarsFullAccessUsageDescription: DockAssist shows your upcoming events on the phone's Agenda and Next up widgets.
+        NSAudioCaptureUsageDescription: DockAssist listens to what the Mac plays to draw the phone's spectrum bars. Nothing is recorded or sent anywhere else.
+        NSBonjourServices: [_dockassist._tcp]
+        NSHumanReadableCopyright: DockAssist. Now Playing uses MediaRemoteAdapter (BSD-3-Clause).
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vishnu.dockassist.mac
+        PRODUCT_NAME: DockAssist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_ENTITLEMENTS: ""
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        GENERATE_INFOPLIST_FILE: NO
+    postCompileScripts:
+      - name: Build MediaRemoteAdapter
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          "${PROJECT_DIR}/scripts/build-mediaremote-adapter.sh" "${DERIVED_FILE_DIR}/adapter" "${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          dest="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}"
+          mkdir -p "$dest"
+          rm -rf "$dest/MediaRemoteAdapter.framework"
+          cp -R "${DERIVED_FILE_DIR}/adapter/MediaRemoteAdapter.framework" "$dest/"

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>DockAssist</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>DockAssist opens terminal windows and reads Music or Spotify when a phone key or the Now Playing widget asks for it.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>DockAssist listens to what the Mac plays to draw the phone's spectrum bars. Nothing is recorded or sent anywhere else.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_dockassist._tcp</string>
+	</array>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>DockAssist shows your upcoming events on the phone's Agenda and Next up widgets.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>DockAssist. Now Playing uses MediaRemoteAdapter (BSD-3-Clause).</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>DockAssist lets your paired phones connect to this Mac over your local network.</string>
+</dict>
+</plist>

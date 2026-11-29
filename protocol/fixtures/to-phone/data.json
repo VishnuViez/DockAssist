@@ -1,0 +1,1 @@
+{"t":"data","topic":"quotas","value":{"providers":[{"id":"claude","name":"Claude","plan":"max","windows":[{"label":"5 hours","used":42,"minutes":300,"resetsAt":1764350000000}]}],"updated":1764340000000}}
